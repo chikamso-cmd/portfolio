@@ -42,7 +42,7 @@ export const About = () => {
           </div>
           <div className="glass absolute -bottom-6 left-6 right-6 flex items-center justify-between rounded-2xl px-5 py-4 shadow-xl shadow-zinc-900/10 dark:shadow-black/40">
             <div>
-              <p className="font-display text-2xl font-bold">3+ years</p>
+              <p className="font-display text-2xl font-bold">4+ years</p>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">building for the web</p>
             </div>
             <div className="flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400">

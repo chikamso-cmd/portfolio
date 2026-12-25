@@ -9,20 +9,26 @@ export interface Project {
   techStack: string[];
   liveUrl: string;
   githubUrl: string;
-  category: 'React' | 'Fullstack' | 'API-based' | 'UI/UX' | 'Next.js';
+  category:
+    | "React"
+    | "Fullstack"
+    | "API-based"
+    | "UI/UX"
+    | "Next.js"
+    | "Frontend";
 }
 
 export interface Skill {
   name: string;
   icon: string;
-  category: 'Languages' | 'Frameworks & Libraries' | 'Tools & Platforms';
+  category: "Languages" | "Frameworks & Libraries" | "Tools & Platforms";
 }
 
 export interface Experience {
   id: string;
   company: string;
   role: string;
-  employmentType?: 'Contract';
+  employmentType?: "Contract";
   period: string;
   description: string;
   tech: string[];

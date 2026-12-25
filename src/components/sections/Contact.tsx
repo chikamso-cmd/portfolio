@@ -10,6 +10,8 @@ import {
   MapPin,
   Send,
   Twitter,
+  Facebook,
+  Instagram,
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -35,7 +37,9 @@ const SOCIALS = [
     label: "LinkedIn",
     url: "https://linkedin.com/in/godspower-chikamso",
   },
-  { Icon: Twitter, label: "Twitter", url: "https://twitter.com/@RealJude" },
+  { Icon: Twitter, label: "Twitter", url: "https://twitter.com/@RealCJude" },
+  { Icon: Facebook, label: "Facebook", url: "https://facebook.com/share/1FEmkY43r3" },
+  { Icon: Instagram, label: "Instagram", url: "https://instagram.com/nelsonjude21" },
 ];
 
 const inputClasses = (hasError: boolean) =>

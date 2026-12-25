@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
       "Selling online? I build storefronts with frictionless carts and checkout flows that turn browsers into repeat buyers.",
     image:
       "https://res.cloudinary.com/dfcr3ut7b/image/upload/v1767283080/Screenshot_2026-01-01_165729_vm3vmj.png",
-    techStack: ["React", "Tailwind CSS", "Redux"],
+    techStack: ["React", "Tailwind CSS", "Redux", "Typescript", "TanstackQuery"],
     liveUrl: "https://yamlfoods.ng/",
     githubUrl: "https://github.com/yamltech/grocery-shop",
     category: "Fullstack",
@@ -98,14 +98,14 @@ export const PROJECTS: Project[] = [
       "Scaling a product? I build accessible, themeable component libraries so your team ships consistent UI faster.",
     image:
       "https://res.cloudinary.com/dfcr3ut7b/image/upload/v1767290067/Screenshot_2026-01-01_185351_rpk2rz.png",
-    techStack: ["React", "TypeScript", "Tailwind"],
+    techStack: ["Html", "CSS", "JavaScript"],
     liveUrl: "https://elaborate-souffle-35aec0.netlify.app/",
     githubUrl: "https://github.com/chikamso-cmd/Portfolio12",
-    category: "Fullstack",
+    category: "Frontend",
   },
   // {
   //   id: "5",
-  //   title: "Bump2Baby",
+  //   title: "Axiom-vault Admin Panel",
   //   description:
   //     "Bump2Baby is a maternal health platform providing expectant mothers with personalized pregnancy tracking and healthcare insights.",
   //   keyTechnicalContributions: [
@@ -117,10 +117,20 @@ export const PROJECTS: Project[] = [
   //     "Building for health or wellness? I design caring, mobile-first experiences with onboarding that users actually finish.",
   //   image:
   //     "https://res.cloudinary.com/dfcr3ut7b/image/upload/v1768566261/Screenshot_2026-01-15_174324_wtukup.png",
-  //   techStack: ["React", "TypeScript", "Tailwind"],
+  //   techStack: [
+  //     "React",
+  //     "Next",
+  //     "TypeScript",
+  //     "Tailwind",
+  //     "ReactQuery",
+  //     "Zustand",
+  //     "Chart.js",
+  //     "Seo Optimization",
+  //     "Performance Profiling",
+  //   ],
   //   githubUrl: "https://github.com/chikamso-cmd/Bump2Baby",
   //   liveUrl: "https://bump-2-baby.netlify.app/ ",
-  //   category: "React",
+  //   category: "Next.js",
   // },
   {
     id: "6",
@@ -147,7 +157,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://axiomvault.netlify.app",
     githubUrl: "https://github.com/AxiomVault01/Axiom-Vault",
-    category: "Fullstack",
+    category: "React",
   },
   {
     id: "7",
@@ -163,10 +173,10 @@ export const PROJECTS: Project[] = [
     clientValue:
       "Running a marketplace? I build search, filtering, and listing experiences that connect buyers and sellers quickly.",
     image: "/land.JPG",
-    techStack: ["React", "TypeScript", "Tailwind", "ReactQuery"],
+    techStack: ["React", "TypeScript", "Tailwind", "ReactQuery", "Motion"],
     liveUrl: "https://ogalandlord.netlify.app",
     githubUrl: "https://github.com/ogaLandLords/frontend",
-    category: "Fullstack",
+    category: "React",
   },
   {
     id: "8",
