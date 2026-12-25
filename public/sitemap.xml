@@ -2,7 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nwaforgodspower.netlify.app/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nwaforgodspower.netlify.app/work/axiomvault</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nwaforgodspower.netlify.app/work/savecircle</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nwaforgodspower.netlify.app/work/yamlfoods</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://nwaforgodspower.netlify.app/Nwafor_Godspower_Chikamso_Frontend_Engineer_CV.pdf</loc>

@@ -1,17 +1,29 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { PROJECTS } from '../../constants';
-import { SectionHeader } from '../ui/SectionHeader';
-import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
-import { Project } from '../../types';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { PROJECTS } from "../../constants";
+import { SectionHeader } from "../ui/SectionHeader";
+import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
+import { Project } from "../../types";
 
-const CATEGORIES = ['All', 'React', 'Next.js', 'Fullstack', 'API-based', 'UI/UX'];
+const CATEGORIES = [
+  "All",
+  "React",
+  "Next.js",
+  "Fullstack",
+  "API-based",
+  "UI/UX",
+];
+const CASE_STUDY_SLUGS: Record<string, string> = {
+  "AxiomVault llc": "axiomvault",
+  SaveCircle: "savecircle",
+  Yamlfoods: "yamlfoods",
+};
 
 export const Projects = () => {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState("All");
 
   const filteredProjects = PROJECTS.filter(
-    (p) => filter === 'All' || p.category === filter
+    (p) => filter === "All" || p.category === filter,
   );
 
   return (
@@ -31,15 +43,15 @@ export const Projects = () => {
                 aria-pressed={filter === cat}
                 className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   filter === cat
-                    ? 'text-white dark:text-zinc-900'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                    ? "text-white dark:text-zinc-900"
+                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 {filter === cat && (
                   <motion.span
                     layoutId="project-filter"
                     className="absolute inset-0 rounded-full bg-zinc-900 dark:bg-white"
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }}
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
                   />
                 )}
                 <span className="relative">{cat}</span>
@@ -48,7 +60,10 @@ export const Projects = () => {
           </div>
         </SectionHeader>
 
-        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
@@ -57,16 +72,25 @@ export const Projects = () => {
         </motion.div>
 
         {filteredProjects.length === 0 && (
-          <p className="py-16 text-center text-zinc-500">No projects in this category yet.</p>
+          <p className="py-16 text-center text-zinc-500">
+            No projects in this category yet.
+          </p>
         )}
       </div>
     </section>
   );
 };
 
-const ProjectCard = ({ project, index }: { project: Project; index: number; key?: React.Key }) => {
+const ProjectCard = ({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+  key?: React.Key;
+}) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const hasRepo = project.githubUrl && project.githubUrl !== '#';
+  const hasRepo = project.githubUrl && project.githubUrl !== "#";
 
   return (
     <motion.article
@@ -95,7 +119,9 @@ const ProjectCard = ({ project, index }: { project: Project; index: number; key?
 
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-500">{project.category}</span>
+          <span className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+            {project.category}
+          </span>
           <div className="flex gap-1">
             {hasRepo && (
               <a
@@ -120,8 +146,25 @@ const ProjectCard = ({ project, index }: { project: Project; index: number; key?
           </div>
         </div>
 
-        <h3 className="mb-2 font-display text-xl font-semibold tracking-tight">{project.title}</h3>
-        <p className="mb-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.description}</p>
+        <h3 className="mb-2 font-display text-xl font-semibold tracking-tight">
+          {project.title}
+        </h3>
+        <p className="mb-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {project.description}
+        </p>
+        {project.impact && (
+          <p className="mb-5 border-l-2 border-primary-500 pl-3 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+            {project.impact}
+          </p>
+        )}
+        {CASE_STUDY_SLUGS[project.title] && (
+          <a
+            href={`/work/${CASE_STUDY_SLUGS[project.title]}`}
+            className="mb-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary-600 hover:underline dark:text-primary-400"
+          >
+            Read case study <ArrowUpRight size={15} />
+          </a>
+        )}
 
         <div className="mt-auto flex flex-wrap gap-1.5">
           {project.techStack.map((tech) => (
@@ -140,15 +183,18 @@ const ProjectCard = ({ project, index }: { project: Project; index: number; key?
           aria-expanded={isExpanded}
           className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-md text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
         >
-          {isExpanded ? 'Show less' : 'Technical details'}
-          <ChevronDown size={15} className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+          {isExpanded ? "Show less" : "Technical details"}
+          <ChevronDown
+            size={15}
+            className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+          />
         </button>
 
         <AnimatePresence initial={false}>
           {isExpanded && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
               className="overflow-hidden"
@@ -156,7 +202,10 @@ const ProjectCard = ({ project, index }: { project: Project; index: number; key?
               <ul className="mt-4 space-y-3 border-t border-zinc-200 pt-4 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
                 {project.keyTechnicalContributions.map((contribution) => (
                   <li key={contribution} className="flex gap-3">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary-500" aria-hidden="true" />
+                    <span
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary-500"
+                      aria-hidden="true"
+                    />
                     <span>{contribution}</span>
                   </li>
                 ))}

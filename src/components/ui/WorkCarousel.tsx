@@ -1,7 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, LucideCircleQuestionMark,  } from 'lucide-react';
-import { PROJECTS } from '../../constants';
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  LucideCircleQuestionMark,
+} from "lucide-react";
+import { PROJECTS } from "../../constants";
 
 const AUTOPLAY_MS = 6000;
 const SWIPE_THRESHOLD = 60;
@@ -16,13 +21,14 @@ export const WorkCarousel = () => {
     setSlide(([i]) => [(i + step + PROJECTS.length) % PROJECTS.length, step]);
   }, []);
 
-  const goTo = (target: number) => setSlide(([i]) => [target, target > i ? 1 : -1]);
+  const goTo = (target: number) =>
+    setSlide(([i]) => [target, target > i ? 1 : -1]);
 
   // Warm the browser cache so slides don't flash empty while their screenshot loads.
   useEffect(() => {
     PROJECTS.forEach((p) => {
       const img = new Image();
-      img.referrerPolicy = 'no-referrer';
+      img.referrerPolicy = "no-referrer";
       img.src = p.image;
     });
   }, []);
@@ -43,15 +49,18 @@ export const WorkCarousel = () => {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') paginate(1);
-        if (e.key === 'ArrowLeft') paginate(-1);
+        if (e.key === "ArrowRight") paginate(1);
+        if (e.key === "ArrowLeft") paginate(-1);
       }}
       role="region"
       aria-roledescription="carousel"
       aria-label="Selected work"
     >
       {/* Soft glow behind the card */}
-      <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-linear-to-tr from-primary-500/20 via-violet-500/10 to-transparent blur-2xl" aria-hidden="true" />
+      <div
+        className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-linear-to-tr from-primary-500/20 via-violet-500/10 to-transparent blur-2xl"
+        aria-hidden="true"
+      />
 
       <div className="surface overflow-hidden rounded-3xl shadow-2xl shadow-zinc-900/10 dark:shadow-black/40">
         {/* Window chrome */}
@@ -61,8 +70,12 @@ export const WorkCarousel = () => {
             <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
             <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
           </div>
-          <span className="font-mono text-[11px] text-zinc-500" aria-live="polite">
-            {String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+          <span
+            className="font-mono text-[11px] text-zinc-500"
+            aria-live="polite"
+          >
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(PROJECTS.length).padStart(2, "0")}
           </span>
         </div>
 
@@ -92,7 +105,7 @@ export const WorkCarousel = () => {
                   alt={`${project.title} screenshot`}
                   draggable={false}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top select-none"
+                  className={`h-full w-full object-cover select-none ${project.title === "AxiomVault llc" ? "object-left" : "object-top"}`}
                 />
                 <span className="absolute left-4 top-4 rounded-full bg-zinc-950/70 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur">
                   {project.category}
@@ -102,8 +115,17 @@ export const WorkCarousel = () => {
               <div className="space-y-4 p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{project.description}</p>
+                    <h3 className="font-display text-xl font-semibold tracking-tight">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      {project.description}
+                    </p>
+                    {project.impact && (
+                      <p className="mt-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                        {project.impact}
+                      </p>
+                    )}
                   </div>
                   <a
                     href={project.liveUrl}
@@ -116,12 +138,17 @@ export const WorkCarousel = () => {
                   </a>
                 </div>
                 <div className="flex gap-3 rounded-2xl bg-primary-50 p-4 dark:bg-primary-950/40">
-                  <LucideCircleQuestionMark size={18} className="mt-0.5 shrink-0 text-primary-600 dark:text-primary-400" />
+                  <LucideCircleQuestionMark
+                    size={18}
+                    className="mt-0.5 shrink-0 text-primary-600 dark:text-primary-400"
+                  />
                   <div>
                     <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-300">
                       How I can help you
                     </p>
-                    <p className="text-sm text-zinc-700 dark:text-zinc-300">{project.clientValue}</p>
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                      {project.clientValue}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -145,9 +172,12 @@ export const WorkCarousel = () => {
                   <motion.span
                     key={`${index}-${paused}`}
                     className="absolute inset-y-0 left-0 rounded-full bg-zinc-900 dark:bg-white"
-                    initial={{ width: paused || reduceMotion ? '100%' : '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: paused || reduceMotion ? 0 : AUTOPLAY_MS / 1000, ease: 'linear' }}
+                    initial={{ width: paused || reduceMotion ? "100%" : "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={{
+                      duration: paused || reduceMotion ? 0 : AUTOPLAY_MS / 1000,
+                      ease: "linear",
+                    }}
                   />
                 ) : (
                   <span className="absolute inset-0 rounded-full transition-colors group-hover:bg-zinc-300 dark:group-hover:bg-zinc-700" />

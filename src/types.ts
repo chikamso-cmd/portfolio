@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  impact?: string;
   keyTechnicalContributions: string[];
   /** Short pitch shown in the hero carousel: how this kind of work helps a client. */
   clientValue: string;

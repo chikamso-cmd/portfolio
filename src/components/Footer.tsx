@@ -1,10 +1,11 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp } from "lucide-react";
 
 const LINKS = [
-  { name: 'About', href: '#about' },
-  { name: 'Work', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Contact', href: '#contact' },
+  { name: "About", href: "#about" },
+  { name: "Work", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Writing", href: "#writing" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export const Footer = () => {
@@ -14,8 +15,12 @@ export const Footer = () => {
     <footer className="border-t border-zinc-200 px-6 py-10 dark:border-zinc-900">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
         <div className="text-center md:text-left">
-          <p className="font-display text-lg font-semibold">Nwafor God&apos;spower Chikamso</p>
-          <p className="text-sm text-zinc-500">© {currentYear} · Crafted with precision and care.</p>
+          <p className="font-display text-lg font-semibold">
+            Nwafor God&apos;spower Chikamso
+          </p>
+          <p className="text-sm text-zinc-500">
+            © {currentYear} · Crafted with precision and care.
+          </p>
         </div>
 
         <nav className="flex flex-wrap justify-center gap-6 text-sm">

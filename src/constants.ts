@@ -26,6 +26,8 @@ export const PROJECTS: Project[] = [
     title: "Yamlfoods",
     description:
       "A responsive web application engineered to handle dynamic client-side shopping workflows and state persistence.",
+    impact:
+      "Reduced initial page load times by over 30% with lazy loading and responsive image delivery.",
     keyTechnicalContributions: [
       "Implemented centralized state management using Redux Toolkit to handle persistent cart operations, coupon calculations, and checkout session states.",
       "Designed modular component layouts with Tailwind CSS, ensuring full mobile-first responsiveness across all viewport sizes.",
@@ -35,7 +37,13 @@ export const PROJECTS: Project[] = [
       "Selling online? I build storefronts with frictionless carts and checkout flows that turn browsers into repeat buyers.",
     image:
       "https://res.cloudinary.com/dfcr3ut7b/image/upload/v1767283080/Screenshot_2026-01-01_165729_vm3vmj.png",
-    techStack: ["React", "Tailwind CSS", "Redux", "Typescript", "TanstackQuery"],
+    techStack: [
+      "React",
+      "Tailwind CSS",
+      "Redux",
+      "Typescript",
+      "TanstackQuery",
+    ],
     liveUrl: "https://yamlfoods.ng/",
     githubUrl: "https://github.com/yamltech/grocery-shop",
     category: "Fullstack",
@@ -137,6 +145,8 @@ export const PROJECTS: Project[] = [
     title: "AxiomVault llc",
     description:
       "A high-security financial monitoring dashboard surfacing AI-driven compliance analytics, duplicate account detection, and fraud prevention insights.",
+    impact:
+      "Kept large financial tables scrolling at 60 FPS through list virtualization.",
     keyTechnicalContributions: [
       "Engineered data-dense user interfaces capable of rendering real-time financial anomaly alerts and detailed audit logs.",
       "Implemented list virtualization for large tabular datasets, maintaining 60 FPS scrolling and low memory utilization.",
@@ -183,6 +193,8 @@ export const PROJECTS: Project[] = [
     title: "SaveCircle",
     description:
       "Collections and payout software for Ajo and Esusu groups, cooperatives and businesses in Nigeria. Payments are matched to members automatically, replacing paper registers and WhatsApp screenshots. Frontend MVP built; preparing for pilot.",
+    impact:
+      "Delivered a 4-step organization onboarding flow and admin workflows for collections, arrears, exceptions, approvals, reconciliation, and billing.",
     keyTechnicalContributions: [
       "Wrote the full product spec covering the money model, roles and permissions, data model and business rules.",
       "Built a 4-step organisation onboarding flow and an admin dashboard covering collections, arrears, exceptions and cash in hand.",

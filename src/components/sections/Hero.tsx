@@ -1,13 +1,13 @@
-import { motion } from 'motion/react';
-import { ArrowRight, Download } from 'lucide-react';
-import { Button, buttonClasses } from '../ui/Button';
-import { WorkCarousel } from '../ui/WorkCarousel';
-import { EXPERIENCE, PROJECTS } from '../../constants';
+import { motion } from "motion/react";
+import { ArrowRight, Download } from "lucide-react";
+import { Button, buttonClasses } from "../ui/Button";
+import { WorkCarousel } from "../ui/WorkCarousel";
+import { EXPERIENCE, PROJECTS } from "../../constants";
 
 const STATS = [
-  { value: '4+', label: 'Years experience' },
-  { value: `${PROJECTS.length}+`, label: 'Projects shipped' },
-  { value: `${EXPERIENCE.length}`, label: 'Teams & clients' },
+  { value: "4+", label: "Years experience" },
+  { value: `${PROJECTS.length}+`, label: "Projects shipped" },
+  { value: `${EXPERIENCE.length}`, label: "Teams & clients" },
 ];
 
 const fadeUp = (delay: number) => ({
@@ -43,11 +43,11 @@ export const Hero = () => {
             {...fadeUp(0.1)}
             className="mb-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-balance md:text-6xl xl:text-7xl"
           >
-            Building digital{" "}
+            Mid-Level Frontend Developer{" "}
             <span className="bg-linear-to-r from-primary-600 to-violet-500 bg-clip-text text-transparent dark:from-primary-400 dark:to-violet-400">
-              experiences
+              (React & Next.js)
             </span>{" "}
-            that matter.
+            building products that matter.
           </motion.h1>
 
           <motion.p
@@ -58,8 +58,8 @@ export const Hero = () => {
             <span className="font-semibold text-zinc-900 dark:text-zinc-100">
               Nwafor God&apos;spower Chikamso
             </span>
-            , a Frontend Developer who builds fast, accessible, and
-            user-friendly web applications that help businesses grow.
+            , a frontend engineer who builds fast, accessible React and Next.js
+            applications for fintech, marketplaces, and growing teams.
           </motion.p>
 
           <motion.div
@@ -84,18 +84,6 @@ export const Hero = () => {
             >
               <Download className="h-4 w-4" />
               Download CV
-            </a>
-
-            <a
-              href="https://wa.me/2348162941550?text=hi%20apex%20power%20i%20want%20to%20make%20an%20enquiry"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses("outline", "lg",
-
-                "bg-green-500 text-white"
-               )}
-            >
-              WhatsApp
             </a>
           </motion.div>
 

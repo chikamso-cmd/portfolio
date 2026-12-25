@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import {
   ArrowUpRight,
   CheckCircle2,
+  CalendarDays,
   Github,
   Linkedin,
   Loader2,
@@ -38,8 +39,16 @@ const SOCIALS = [
     url: "https://linkedin.com/in/godspower-chikamso",
   },
   { Icon: Twitter, label: "Twitter", url: "https://twitter.com/@RealCJude" },
-  { Icon: Facebook, label: "Facebook", url: "https://facebook.com/share/1FEmkY43r3" },
-  { Icon: Instagram, label: "Instagram", url: "https://instagram.com/nelsonjude21" },
+  {
+    Icon: Facebook,
+    label: "Facebook",
+    url: "https://facebook.com/share/1FEmkY43r3",
+  },
+  {
+    Icon: Instagram,
+    label: "Instagram",
+    url: "https://instagram.com/nelsonjude21",
+  },
 ];
 
 const inputClasses = (hasError: boolean) =>
@@ -124,13 +133,17 @@ export const Contact = () => {
     }
   };
 
+  // whatsapp message link
+  const whatsappLink = `https://wa.me/2348162941550?text=hi%20apex%20power%20i%20want%20to%20make%20an%20enquiry`;
+
+
   return (
     <section id="contact" className="section-padding">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           eyebrow="Contact"
           title="Let's build something great together."
-          description="Have a project in mind or just want to say hi? I'd love to hear from you."
+          description="Share a project brief, ask about contract work, or request a 15-minute intro call. I’ll review your note and follow up with next steps."
         />
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
@@ -149,6 +162,27 @@ export const Contact = () => {
                     Email
                   </p>
                   <p className="truncate font-medium">{EMAIL}</p>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={18}
+                className="shrink-0 text-zinc-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+
+            <a
+              href={`mailto:${EMAIL}?subject=Request%20a%2015-minute%20intro%20call`}
+              className="group surface flex items-center justify-between gap-4 p-6 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+            >
+              <div className="flex min-w-0 items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-950/50 dark:text-primary-400">
+                  <CalendarDays size={20} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-zinc-500">
+                    Intro call
+                  </p>
+                  <p className="font-medium">Request a 15-minute call</p>
                 </div>
               </div>
               <ArrowUpRight
@@ -293,6 +327,13 @@ export const Contact = () => {
                   {status.message}
                 </motion.p>
               )}
+
+              <button
+                className="w-full bg-green-600 rounded-full py-3 text-white "
+                onClick={() => window.open(whatsappLink, "_blank")}
+              >
+                WhatsApp
+              </button>
             </form>
           </motion.div>
         </div>

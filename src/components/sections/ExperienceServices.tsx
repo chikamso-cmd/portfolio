@@ -1,28 +1,33 @@
-import { motion } from 'motion/react';
-import { SERVICES, EXPERIENCE } from '../../constants';
-import { SectionHeader } from '../ui/SectionHeader';
-import { buttonClasses } from '../ui/Button';
-import { Download, Layout } from 'lucide-react';
-import { getIcon } from '../ui/icons';
+import { motion } from "motion/react";
+import { SERVICES, EXPERIENCE } from "../../constants";
+import { SectionHeader } from "../ui/SectionHeader";
+import { buttonClasses } from "../ui/Button";
+import { Download, Layout } from "lucide-react";
+import { getIcon } from "../ui/icons";
 
 // Newest roles first: sort by the last year mentioned in the period, then by entry order.
-const latestYear = (period: string) => Math.max(...(period.match(/\d{4}/g) ?? ['0']).map(Number));
+const latestYear = (period: string) =>
+  Math.max(...(period.match(/\d{4}/g) ?? ["0"]).map(Number));
 const SORTED_EXPERIENCE = [...EXPERIENCE].sort(
-  (a, b) => latestYear(b.period) - latestYear(a.period) || Number(b.id) - Number(a.id)
+  (a, b) =>
+    latestYear(b.period) - latestYear(a.period) || Number(b.id) - Number(a.id),
 );
 
 const initials = (name: string) =>
   name
-    .replace(/[^A-Za-z0-9 ]/g, '')
-    .split(' ')
+    .replace(/[^A-Za-z0-9 ]/g, "")
+    .split(" ")
     .filter(Boolean)
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
-    .join('');
+    .join("");
 
 export const ExperienceServices = () => {
   return (
-    <section id="experience" className="section-padding border-y border-zinc-200 bg-zinc-50/60 dark:border-zinc-900 dark:bg-zinc-900/20">
+    <section
+      id="experience"
+      className="section-padding border-y border-zinc-200 bg-zinc-50/60 dark:border-zinc-900 dark:bg-zinc-900/20"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Expertise */}
         <SectionHeader
@@ -47,13 +52,61 @@ export const ExperienceServices = () => {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-zinc-900 transition-colors group-hover:border-primary-500 group-hover:bg-primary-500 group-hover:text-white dark:border-zinc-800 dark:text-zinc-100">
                     <IconComponent size={20} />
                   </div>
-                  <span className="font-mono text-xs text-zinc-400">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-xs text-zinc-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
-                <h3 className="mb-2 font-display text-lg font-semibold tracking-tight">{service.title}</h3>
-                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{service.description}</p>
+                <h3 className="mb-2 font-display text-lg font-semibold tracking-tight">
+                  {service.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {service.description}
+                </p>
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-24">
+          <SectionHeader
+            eyebrow="Engagement"
+            title="A practical way to work together"
+            description="Start with a short conversation, agree on scope and milestones, then ship in clear, reviewable steps."
+          />
+          <div className="grid gap-8 border-y border-zinc-200 py-8 dark:border-zinc-800 md:grid-cols-3">
+            <div>
+              <h3 className="mb-2 font-display text-lg font-semibold">
+                Fixed-scope MVP
+              </h3>
+              <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                A defined feature set, delivery milestones, and handoff for an
+                early product or focused release.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-2 font-display text-lg font-semibold">
+                Retainer
+              </h3>
+              <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Ongoing frontend improvements, product support, and planned
+                delivery for a team with a continuing roadmap.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-2 font-display text-lg font-semibold">
+                Contract
+              </h3>
+              <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Embedded frontend engineering with your product, design, and
+                backend team for an agreed period.
+              </p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            After you reach out, I review the brief, ask any necessary
+            questions, and reply with suggested next steps and a scope to
+            discuss.
+          </p>
         </div>
 
         {/* Experience */}
@@ -68,12 +121,12 @@ export const ExperienceServices = () => {
               <a
                 href="/Nwafor_Godspower_Chikamso_Frontend_Engineer_CV.pdf"
                 download="Nwafor_Godspower_Chikamso_Frontend_Engineer_CV.pdf"
-                className={buttonClasses('primary', 'md')}
+                className={buttonClasses("primary", "md")}
               >
                 <Download className="h-4 w-4" />
                 Download résumé
               </a>
-              <a href="#contact" className={buttonClasses('outline', 'md')}>
+              <a href="#contact" className={buttonClasses("outline", "md")}>
                 Work with me
               </a>
             </div>
@@ -85,13 +138,15 @@ export const ExperienceServices = () => {
                 key={exp.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 className="relative pb-10 pl-8 last:pb-0 md:pl-10"
               >
                 <span
                   className={`absolute -left-1.25 top-6 h-2.5 w-2.5 rounded-full ring-4 ring-zinc-50 dark:ring-zinc-950 ${
-                    index === 0 ? 'bg-primary-500' : 'bg-zinc-300 dark:bg-zinc-700'
+                    index === 0
+                      ? "bg-primary-500"
+                      : "bg-zinc-300 dark:bg-zinc-700"
                   }`}
                   aria-hidden="true"
                 />
@@ -102,12 +157,16 @@ export const ExperienceServices = () => {
                         {initials(exp.company)}
                       </div>
                       <div>
-                        <h3 className="font-display text-lg font-semibold leading-tight tracking-tight">{exp.role}</h3>
+                        <h3 className="font-display text-lg font-semibold leading-tight tracking-tight">
+                          {exp.role}
+                        </h3>
                         <p className="text-sm text-zinc-600 dark:text-zinc-400">
                           {exp.company}
                           {exp.employmentType && (
                             <>
-                              <span className="mx-2 text-zinc-300 dark:text-zinc-700">•</span>
+                              <span className="mx-2 text-zinc-300 dark:text-zinc-700">
+                                •
+                              </span>
                               {exp.employmentType}
                             </>
                           )}
@@ -118,7 +177,9 @@ export const ExperienceServices = () => {
                       {exp.period.trim()}
                     </span>
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{exp.description}</p>
+                  <p className="mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {exp.description}
+                  </p>
                   <div className="flex flex-wrap gap-1.5">
                     {exp.tech.map((t) => (
                       <span
