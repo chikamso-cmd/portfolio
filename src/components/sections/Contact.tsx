@@ -15,6 +15,7 @@ import {
   Instagram,
 } from "lucide-react";
 import { Button } from "../ui/Button";
+import { FaWhatsapp } from "react-icons/fa6";
 import { SectionHeader } from "../ui/SectionHeader";
 
 type FormFields = {
@@ -329,10 +330,11 @@ export const Contact = () => {
               )}
 
               <button
-                className="w-full bg-green-600 rounded-full py-3 text-white "
+                className="w-full bg-green-600 rounded-full py-4 text-white flex items-center justify-center gap-2 text-sm font-medium hover:bg-green-700 transition-colors cursor-pointer"
                 onClick={() => window.open(whatsappLink, "_blank")}
               >
-                WhatsApp
+                <FaWhatsapp size={20} />
+                 WhatsApp
               </button>
             </form>
           </motion.div>
